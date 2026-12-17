@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#181818"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Quizbook · General Psychology</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#181818;color:#f5f5f5;font:16px/1.5 "Segoe UI",Arial,sans-serif;color-scheme:dark}
+header,nav,.row,button,.spread,label{display:flex;align-items:center;gap:10px}header,.spread{justify-content:space-between}header{padding:19px 3%}strong{font-size:18px;letter-spacing:-.4px}svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid #535353;background:#242424;border-radius:12px;padding:10px 14px;min-width:0}button{cursor:pointer;justify-content:center;font-size:14px;font-weight:500;transition:background .15s}button:hover:not(:disabled){background:#444}button:disabled{opacity:.39;cursor:default}.quiet{border-color:transparent;background:none;padding:9px}.white,.white:hover:not(:disabled){background:#fafafa;color:#171717;border:none;font-weight:600;padding:12px 20px;border-radius:30px}.white:hover:not(:disabled){background:#ddd}main{width:min(770px,94%);margin:clamp(10px,5vh,72px) auto 40px}h1{text-align:center;font-size:clamp(28px,4vw,39px);letter-spacing:-1.2px;font-weight:500;margin:0 0 26px}article,dialog{background:#303030;border:1px solid #414141;border-radius:29px;padding:26px 32px;overflow-wrap:anywhere;color:inherit}article{position:relative;box-shadow:0 5px 14px #0002}nav{background:#252525;padding:16px 16px 10px;margin:-9px 18px 0;border-radius:0 0 22px 22px;justify-content:space-between;flex-wrap:wrap;gap:0}small,.muted,summary{color:#bebebe;font-size:14px}.track{height:4px;border-radius:4px;background:#505050;margin-top:10px;overflow:hidden}.track div{height:100%;background:#eee}h2{font-weight:550;font-size:23px;line-height:1.38;letter-spacing:-.4px;margin:24px 0 20px;white-space:pre-line}.choice{width:100%;justify-content:flex-start;text-align:left;gap:14px;padding:12px 15px;margin:10px 0;font-size:16px;background:#292929;border-radius:15px;border-color:#505050;white-space:pre-line}.key{display:grid;place-items:center;border:1px solid #626262;border-radius:8px;width:29px;height:29px;flex:none;font-size:14px}.selected{border-color:white;background:#414141}.selected .key{background:white;color:#222}.miss{border-style:dashed;border-color:#bbb}.end{margin-top:22px;flex-wrap:wrap}.note{background:#222;padding:15px 18px;margin:16px 0;border-radius:15px;white-space:pre-line}.fill svg{fill:currentColor}.right{margin-left:auto}.wrap{flex-wrap:wrap}dialog{margin:auto;width:min(600px,95%);max-height:90dvh;box-shadow:0 20px 100px #0007}dialog::backdrop{background:#000a}dialog h2{margin:0}dialog p{font-size:15px;color:#ddd}textarea,select,input[type=number]{display:block;width:100%;margin:6px 0 16px}textarea,pre{font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}label{margin:12px 0}input{accent-color:white}summary{cursor:pointer;margin:15px 0}#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:9px 16px;border-radius:14px;background:#eee;color:#181818;z-index:2}#toast:empty,#error:empty{display:none}#error{margin-top:12px;border-left:3px solid white;padding-left:12px}footer{text-align:center;color:#999;font-size:13px;margin:19px auto}.line{padding:12px 0;border-bottom:1px solid #555}.count{font-variant-numeric:tabular-nums;color:#ccc}.big{font-size:40px;letter-spacing:-1px}
+@media(max-width:620px){article,dialog{padding:18px;border-radius:22px}nav{margin:-9px 6px 0;padding:18px 6px 8px;display:grid;grid-template-columns:1fr 1fr}nav button{justify-content:flex-start}h2{font-size:20px}h1{margin-bottom:16px}.choice{padding:11px;gap:10px}.quiet{padding:7px}.end{gap:4px}.white{padding:11px 15px}footer{display:none}main{margin-top:8px}.row{gap:6px}}
+
+.choice.good,.choice.good:hover,.answer.good{background:#18382c;border:1px solid #45976e;color:#aff5ce}
+.choice.miss,.choice.miss:hover,.answer.miss{background:#402326;border:1px solid #cd676b;color:#ffbabb}
+.good .key{border-color:#45976e}.miss .key{border-color:#cd676b}
+.note.good b,.green{color:#8ce8b3}.note.miss b,.red{color:#ff9a9e}
+.note.good{border-left:3px solid #60ca91}.note.miss{border-left:3px solid #ec777e}
+details.memo summary{display:flex;align-items:center;gap:8px;width:fit-content;margin-bottom:8px}
+.memo summary::-webkit-details-marker{display:none}
+.memo summary:hover{color:white}.memo textarea{resize:vertical;min-height:75px;margin-bottom:2px}
+dialog:has(#results){width:min(760px,96%);scrollbar-width:thin}
+#search{width:100%;margin-top:18px}#results section{border-top:1px solid #555;margin-top:16px;padding:14px 0}
+#results h3{font-size:18px;font-weight:550;margin:10px 0;white-space:pre-line}
+.answer{padding:9px 12px;border-radius:10px;background:#262626;margin:6px 0;font-size:15px;white-space:pre-line}
+#results p{white-space:pre-line}.filters select{flex:1 1 180px;margin:10px 0}
+@media(max-width:420px){header{gap:3px}header strong{font-size:16px}header .row{gap:3px}header button{font-size:13px;padding:8px}header svg{display:none}}
+@media(max-width:620px){
+  body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+  header button,nav button,.end button,dialog button{min-height:44px}
+  header .row{flex-wrap:wrap;justify-content:flex-end}header strong{flex:none}
+  textarea,input,select{font-size:16px}dialog{max-height:calc(100dvh - 24px);overflow:auto}
+  #toast{max-width:94vw;width:max-content;bottom:calc(16px + env(safe-area-inset-bottom))}
+  .choice span:not(.key){min-width:0;overflow-wrap:anywhere}
+}
+</style></head><body>
+<header><strong class="row"><svg viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M3 6 12 2 21 6 12 10Z M3 11 12 15 21 11 M3 16 12 20 21 16"/></svg>Quizbook</strong><div class="row"><button disabled class="quiet" onclick="browse()">Review</button><button disabled onclick="imports()" style="border-radius:24px">＋ &nbsp;Import quiz</button><button disabled class="quiet" aria-label="Backup and help" onclick="more()">•••</button></div></header>
+<main><h1>General Psychology</h1><article id="card">Opening your question bank…</article><nav id="nav"></nav><footer id="keys"></footer></main>
+<dialog id="box"><div class="spread"><h2 id="heading"></h2><button class="quiet" aria-label="Close" onclick="box.close()">✕</button></div><section id="panel"></section><div id="error" role="alert"></div></dialog><div id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id),box=$('box'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),letter=i=>String.fromCharCode(65+i)
+const paths={star:'M12 2 15 8.5 22 9.5 17 14.5 18 22 12 18.4 6 22 7 14.5 2 9.5 9 8.5Z',book:'M3 4h5q4 0 4 3 0-3 4-3h5v15h-5q-4 0-4 2-1-2-4-2H3Z M12 7v14',redo:'M3 10a9 9 0 1 1 2 8 M3 4v6h6',out:'M12 16V3 M7 8l5-5 5 5 M4 14v6h16v-6',hint:'M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9Z M10 21h4',next:'M4 12h16 M14 6l6 6-6 6',prev:'M20 12H4 M10 6l-6 6 6 6'}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'
+const starter={title:"Psychology essentials",questions:[
+["Learning","A student fastens her seat belt to stop an annoying beep. Over time, she buckles up more quickly. What explains this change?",["Positive reinforcement","Negative reinforcement","Positive punishment","Negative punishment"],1,"Ask what disappears and whether the behavior increases.","Buckling increases because it removes an unpleasant sound. Negative means removal, and reinforcement means the behavior increases."],
+["Memory","After changing your password, you keep typing the old one. Which process is interfering with recall?",["Retroactive interference","Encoding failure","Proactive interference","State-dependent memory"],2,"Which memory came first?","The older password disrupts recall of the newer one. Retroactive interference runs in the opposite direction."],
+["Research methods","A researcher randomly assigns students to study in silence or with music, then gives everyone the same test. What is the independent variable?",["The study sound condition","The test score","The number of participants","The test questions"],0,"Look for what the researcher deliberately changes.","The researcher manipulates the sound condition and measures its effect on test scores."],
+["Perception","You can barely hear a clock ticking. Which measure describes the minimum sound intensity you detect on 50% of trials?",["Difference threshold","Sensory adaptation","Weber’s fraction","Absolute threshold"],3,"The task is to detect a sound at all.","The absolute threshold concerns stimulus detection. A difference threshold concerns detecting a change between stimuli."],
+["Social psychology","You assume a driver who cuts you off is rude, overlooking the possibility of an emergency. Which bias does this illustrate?",["Self-serving bias","Fundamental attribution error","Group polarization","Social loafing"],1,"Compare a personality explanation with a situational one.","You overemphasize the other person's disposition and underweight the situation."],
+["Learning","After a tone repeatedly precedes food, a dog salivates to the tone alone. What is the tone now?",["Unconditioned response","Conditioned response","Conditioned stimulus","Unconditioned stimulus"],2,"Distinguish the cue from the reaction.","The tone is a learned cue. Salivation to that cue is the conditioned response."],
+["Memory","Which study strategy best illustrates retrieval practice?",["Closing the book and writing what you remember","Highlighting key terms","Rereading a chapter","Copying a definition while looking at it"],0,"Which activity requires recall?","Reconstructing the material from memory practices retrieval. The other strategies keep the information visible."],
+["Research methods","Students who report more sleep also tend to score higher on tests. What can this survey establish?",["Sleep caused better scores","High scores caused more sleep","Study time had no effect","Sleep and scores were positively associated"],3,"Were sleep amounts randomly assigned?","The survey shows an association. Other variables could influence both sleep and scores."]
+].map(([topic,question,choices,answer,hint,explanation])=>({topic,question,choices,answer:letter(answer),hint,explanation}))}
+let db,bank=[],run,delay
+const tell=s=>{$('toast').textContent=s;clearTimeout(delay);delay=setTimeout(()=>$('toast').textContent='',3500)}
+function modal(title,html){$('heading').textContent=title;$('panel').innerHTML=html;$('error').textContent='';box.showModal()}
+function save(items=[],reset=false){
+ if(!db)return
+ const t=db.transaction(['questions','session'],'readwrite'),q=t.objectStore('questions')
+ if(reset)q.clear()
+ items.forEach(x=>q.put(x));t.objectStore('session').put(run,'current')
+ t.onabort=()=>{db=null;warning()}
+}
+function warning(){ $('keys').style.display='block';$('keys').textContent='Storage unavailable. Save a backup from ••• before closing this tab.' }
+function initialize(){
+ if(!bank.length){bank=normalize(starter);start(bank,false,bank.length,bank)}
+ else if(!run)start(bank);else render()
+ if(!db)warning();document.querySelectorAll("header button").forEach(b=>b.disabled=false)
+}
+function openDB(){
+ const r=indexedDB.open('Quizbook-GeneralPsychology-v1',1)
+ r.onupgradeneeded=()=>{r.result.createObjectStore('questions',{keyPath:'id'});r.result.createObjectStore('session')}
+ r.onerror=()=>initialize()
+ r.onsuccess=()=>{db=r.result;const t=db.transaction(['questions','session']),a=t.objectStore('questions').getAll(),b=t.objectStore('session').get('current')
+ t.oncomplete=()=>{bank=a.result;run=b.result;initialize()};t.onabort=()=>{db=null;initialize()}}
+}
+function normalize(d,base=0,restore=false){
+ if(Array.isArray(d))d={questions:d}
+ if(!d||!Array.isArray(d.questions)||!d.questions.length)throw Error('Expected a nonempty questions array.')
+ return d.questions.map((q,i)=>{
+ const fail=s=>{throw Error('Question '+(i+1)+' — '+s)},str=x=>typeof x==='string'?x.trim():''
+ if(!str(q?.question))fail('Missing question text.')
+ let c=q.choices??q.options
+ if(!Array.isArray(c)||c.length<2||c.length>26||!c.every(x=>str(x))||new Set(c.map(str)).size!==c.length)fail('Provide 2–26 distinct text choices.')
+ let a=str(q.answer).toUpperCase()
+ if(!/^[A-Z]$/.test(a)||a.charCodeAt(0)-65>=c.length)fail('Use an answer letter matching a choice, such as B.')
+ const x={id:base+i,title:str(restore?q.title:d.title)||'Imported quiz',topic:str(q.topic)||'General',question:str(q.question),choices:c.map(str),answer:a,hint:str(q.hint),explanation:str(q.explanation),notes:"",star:false,tries:0,misses:0,last:null,wrong:null}
+ if(restore){for(let k of ['last','wrong'])if(q[k]!==null&&!c.some((_,j)=>letter(j)===q[k]))fail('Invalid answer history.')
+ for(let k of ['tries','misses'])if(!Number.isSafeInteger(q[k])||q[k]<0)fail('Invalid counts.')
+ Object.assign(x,{notes:typeof q.notes==='string'?q.notes:'',star:!!q.star,tries:q.tries,misses:q.misses,last:q.last,wrong:q.wrong});Object.assign(x,history({...x,baseTries:q.baseTries,baseMisses:q.baseMisses,events:q.events}))}
+ return x})
+}
+function history(q){
+ const events=Array.isArray(q.events)?q.events.filter(e=>e&&typeof e.id==='string'&&Number.isFinite(e.at)&&q.choices.some((_,i)=>letter(i)===e.answer)):[];
+ const unique=[...new Map(events.map(e=>[e.id,e])).values()];
+ const baseTries=Number.isSafeInteger(q.baseTries)&&q.baseTries>=0?q.baseTries:Math.max(0,q.tries-unique.length);
+ const baseMisses=Number.isSafeInteger(q.baseMisses)&&q.baseMisses>=0?q.baseMisses:Math.max(0,q.misses-unique.filter(e=>e.answer!==q.answer).length);
+ return {baseTries,baseMisses:Math.min(baseMisses,baseTries),events:unique};
+}
+function recordAttempt(q){
+ Object.assign(q,history(q));
+ const id=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2);
+ q.events.push({id,at:Date.now(),answer:q.last});
+ q.tries=q.baseTries+q.events.length;q.misses=q.baseMisses+q.events.filter(e=>e.answer!==q.answer).length;
+}
+const missed=q=>q.last!==null&&q.last!==q.answer,cur=()=>bank[run.ids[run.pos]]
+function start(list,mix=false,n=list.length,added=[]){
+ let ids=list.map(q=>q.id)
+ if(mix)for(let i=ids.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+ run={ids:ids.slice(0,n),pos:0,answers:{},pick:null,hint:false,done:false}
+ box.close();save(added);render()
+}
+function render(){
+ const q=cur(),p=run.pos,n=run.ids.length,a=run.answers[q.id],done=Object.keys(run.answers).length
+ $('nav').innerHTML='<button class="quiet" onclick="setup()">'+icon('book')+'Quiz bank</button><button class="quiet" onclick="setup(1)">'+icon('redo')+'Missed <span class="count">'+bank.filter(missed).length+'</span></button><button class="quiet" onclick="setup(2)">'+icon('star')+'Important <span class="count">'+bank.filter(x=>x.star).length+'</span></button><button class="quiet" onclick="review()">'+icon('out')+'Export review</button>'
+ if(db)$('keys').textContent=run.done?'Saved on this browser':'Press 1–9 to choose   ·   Enter to '+(a?'continue':'check')+'   ·   S to star'
+ if(run.done){summary();return}
+ $('card').innerHTML=`<div class="spread"><div class="muted">Question ${p+1} of ${n} &nbsp; · &nbsp; ${esc(q.title)}</div><button aria-label="Mark important" title="Mark important (S)" aria-pressed="${q.star}" class="quiet ${q.star?'fill':''}" onclick="star()">${icon('star')}</button></div>
+ <div class="track"><div style="width:${100*done/n}%"></div></div>
+ <h2>${esc(q.question)}</h2>${q.choices.map((s,i)=>{
+ const l=letter(i),chosen=(a||run.pick)===l,correct=a&&q.answer===l
+ return `<button class="choice ${correct?'good':(!a&&chosen)?'selected':chosen?'miss':''}" aria-pressed="${chosen}" ${a?'aria-disabled="true"':''} onclick="choose('${l}')"><span class="key">${l}</span><span>${esc(s)}</span>${correct?'<b class="right">✓</b>':a&&chosen?'<b class="right">✕</b>':''}</button>`
+ }).join('')}
+ ${a?`<div role="status" class="note ${a===q.answer?'good':'miss'}"><b>${a===q.answer?'Correct':'Incorrect · Answer '+q.answer}</b> &nbsp; <small>${esc(q.topic)}</small>${q.explanation?'<br>'+esc(q.explanation):''}</div>`:run.hint?'<div class="note">'+esc(q.hint)+'</div>':''}
+ ${memo(q,run.editing===q.id,true)}
+ <div class="spread end"><div class="row">${p?'<button class="quiet" aria-label="Previous question" onclick="move(-1)">'+icon('prev')+'</button>':''}${!a&&q.hint?'<button class="quiet" onclick="run.hint=!run.hint;save();render()">'+icon('hint')+(run.hint?'Hide hint':'Hint')+'</button>':''}</div>
+ <button class="white" onclick="advance()" ${a||run.pick?'':'disabled'}>${a?(p===n-1?'See results':'Next'):'Check answer'} ${icon('next')}</button></div>`
+}
+function memo(q,open=false,live=false){
+ return `<details class="memo" ${open?'open':''} ${live?'ontoggle="if(this.isConnected)run.editing=this.open?'+q.id+':null"':''}><summary><svg viewBox="0 0 24 24"><path d="M14 5 19 10 M4 20l5-1L21 7l-5-5L4 14Z"/></svg><span>${q.notes?.trim()?'My notes':'Add notes'}</span></summary><textarea rows="3" aria-label="Notes for this question" placeholder="What would help you remember this?" oninput="writeNote(${q.id},this)">${esc(q.notes||'')}</textarea><small>${db?'Saves automatically on this browser':'In memory only · Save a backup before closing'}</small></details>`
+}
+function writeNote(id,el){
+ const q=bank[id];q.notes=el.value
+ el.parentElement.querySelector('summary span').textContent=q.notes.trim()?'My notes':'Add notes'
+ save([q])
+}
+function browse(){
+ const topics=[...new Set(bank.filter(q=>q.star||q.misses||q.notes?.trim()).map(q=>q.topic))].sort()
+ modal('Review',`<input id="search" type="search" aria-label="Search review" placeholder="Search questions, quizzes or notes" oninput="showPage()">
+ <div class="row wrap filters"><select id="kind" aria-label="Review filter" onchange="showPage()"><option>Missed or important</option><option>All past mistakes</option><option>Important</option><option>With notes</option><option>Corrected mistakes</option></select>
+ <select id="subject" aria-label="Review topic" onchange="showPage()"><option value="">All topics</option>${topics.map(t=>'<option>'+esc(t)+'</option>').join('')}</select></div>
+ <div class="spread"><small id="matches"></small><button class="quiet" onclick="review()">${icon('out')} Export review</button></div><div id="results"></div>`)
+ showPage()
+}
+function historyList(){
+ const check=[q=>q.misses||q.star,q=>q.misses,q=>q.star,q=>q.notes?.trim(),q=>q.misses&&!missed(q)][$('kind').selectedIndex]
+ const term=$('search').value.toLowerCase().trim(),topic=$('subject').value
+ return bank.filter(q=>check(q)&&(!topic||topic===q.topic)&&(!term||[q.title,q.topic,q.question,q.notes,q.explanation,...q.choices].join(' ').toLowerCase().includes(term)))
+}
+function showPage(page=0){
+ const list=historyList(),size=15,offset=page*size
+ $('matches').textContent=list.length?(offset+1)+'–'+Math.min(offset+size,list.length)+' of '+list.length:'0 questions'
+ $('results').innerHTML=list.length?list.slice(offset,offset+size).map(q=>`<section>
+ <div class="spread"><small>${esc(q.title)} · ${esc(q.topic)}</small><button class="quiet ${q.star?'fill':''}" aria-label="Mark important" aria-pressed="${q.star}" onclick="toggleReviewStar(${q.id},this)">${icon('star')}</button></div>
+ <h3>${esc(q.question)}</h3>
+ <small>${q.misses} missed · ${q.tries} attempts · ${!q.last?'Unanswered':missed(q)?'<span class="red">Last answer incorrect</span>':'<span class="green">'+(q.misses?'Corrected':'Correct')+'</span>'}</small>
+ ${q.choices.map((c,i)=>{let l=letter(i),ok=l===q.answer,bad=l===q.wrong;return `<div class="answer ${ok?'good':bad?'miss':''}">${l}. ${esc(c)}${ok?' &nbsp; ✓ Correct':bad?' &nbsp; ✕ Last wrong answer':''}</div>`}).join('')}
+ ${q.explanation?'<p>'+esc(q.explanation)+'</p>':''}${memo(q,!!q.notes?.trim())}</section>`).join('')+
+ `<div class="spread"><button ${!page?'disabled':''} onclick="showPage(${page-1})">Previous</button><button ${offset+size>=list.length?'disabled':''} onclick="showPage(${page+1})">Next</button></div>`:
+ '<p>No matching questions. Star a question during a quiz, or try another filter. Past mistakes stay here after a correct retry.</p>'
+ box.scrollTop=0
+}
+function toggleReviewStar(id,btn){
+ let q=bank[id];q.star=!q.star;btn.classList.toggle('fill',q.star);btn.setAttribute('aria-pressed',q.star);save([q]);render()
+}
+box.addEventListener('close',()=>{if(run)render()})
+function choose(l){if(!run.answers[cur().id]){run.pick=l;save();render()}}
+function star(){let q=cur();q.star=!q.star;save([q]);render();tell(q.star?'Marked important':'Removed from important')}
+function move(d){run.editing=null;run.pos+=d;run.pick=null;run.hint=false;save();render();window.scrollTo(0,0)}
+function advance(){
+ let q=cur()
+ if(run.answers[q.id]){if(run.pos<run.ids.length-1)return move(1);run.done=true;save();render();window.scrollTo(0,0);return}
+ if(!run.pick)return
+ q.last=run.answers[q.id]=run.pick;recordAttempt(q)
+ if(missed(q))q.wrong=q.last
+ save([q]);render()
+}
+function session(){return run.ids.map(i=>bank[i])}
+function summary(){
+ const all=session(),roundMissed=q=>run.answers[q.id]!==q.answer,bad=all.filter(roundMissed),topics=new Map()
+ for(let q of all){let x=topics.get(q.topic)||[0,0];x[1]++;if(!roundMissed(q))x[0]++;topics.set(q.topic,x)}
+ $('card').innerHTML=`<small>Quiz complete</small><div class="big">${all.length-bad.length} / ${all.length} correct</div>
+ ${[...topics].map(([t,x])=>'<div class="spread line"><span>'+esc(t)+'</span><b>'+x.join(' / ')+'</b></div>').join('')}
+ <div class="row wrap end">${bad.length?'<button class="white" onclick="start(session().filter(q=>run.answers[q.id]!==q.answer))">Retry missed</button>':''}<button onclick="run.done=false;run.pos=0;save();render()">Review answers</button><button onclick="start(session(),true)">Try again</button></div>`
+}
+const modes=['All questions','Missed on last attempt','Important','Never answered','Ever missed']
+function setup(mode=0){
+ const options=v=>[...new Set(bank.map(x=>x[v]))].sort().map(x=>'<option>'+esc(x)+'</option>').join('')
+ modal('Quiz bank',`<p>${bank.length} questions · ${bank.filter(q=>q.tries).length} practiced</p>
+ <small>Quiz</small><select id="deck" aria-label="Quiz" onchange="refresh()"><option value="">All quizzes</option>${options('title')}</select>
+ <small>Topic</small><select id="topic" aria-label="Topic" onchange="refresh()"><option value="">All topics</option>${options('topic')}</select>
+ <small>Practice</small><select id="mode" aria-label="Practice" onchange="refresh()">${modes.map((x,i)=>'<option '+(i===mode?'selected':'')+'>'+x+'</option>').join('')}</select>
+ <small>Number of questions</small><input aria-label="Number of questions" type="number" id="qty" min="1"><label><input type="checkbox" id="mix"> Shuffle questions</label>
+ <p>Starting a new round replaces your current round. Stars and answer history are saved.</p>
+ <div class="spread"><button class="quiet" onclick="imports()">＋ Import quiz</button><button id="begin" class="white" onclick="begin()">Start quiz</button></div>`)
+ refresh()
+}
+function filtered(){let test=[()=>true,missed,q=>q.star,q=>!q.tries,q=>q.misses][$('mode').selectedIndex]
+ return bank.filter(q=>(!$('deck').value||q.title===$('deck').value)&&(!$('topic').value||q.topic===$('topic').value)&&test(q))}
+function refresh(){let n=filtered().length;$('qty').value=$('qty').max=n;$('begin').disabled=!n;$('error').textContent=n?'':'No matching questions yet.'}
+function begin(){let v=$('qty');if(v.value&&v.reportValidity())start(filtered(),$('mix').checked,+v.value);else $('error').textContent='Enter a valid number of questions.'}
+const promptText='Create a General Psychology multiple-choice quiz from my material as a downloadable UTF-8 JSON file for Quizbook. Return a single object with title and questions. Each question must have a topic, question, choices (four distinct strings without letter prefixes), answer (one uppercase letter A–D), hint (avoid giving away the answer), and explanation (why the answer fits and why the closest distractor does not). Vary the correct letter. Example schema:\n'+JSON.stringify({title:'Learning',questions:[starter.questions[0]]},null,2)
+function imports(){
+ modal('Import quiz',`<p>Open a Quizbook JSON file or paste its contents. New questions are added to your bank and start a new round.</p>
+ <input type="file" id="file" accept=".json,application/json" hidden onchange="readFile(this)"><button onclick="$('file').click()">Choose JSON file</button>
+ <textarea rows="5" id="paste" placeholder="Paste quiz JSON here…" aria-label="Quiz JSON"></textarea>
+ <div class="spread wrap"><button onclick="copyPrompt()">Copy ChatGPT prompt</button><button class="white" onclick="loadQuiz($('paste').value)">Import &amp; start</button></div>
+ <details><summary>Prompt and example format</summary><pre>${esc(promptText)}</pre></details>`)
+}
+async function copyPrompt(){try{await navigator.clipboard.writeText(promptText);$('error').textContent='Prompt copied. Paste it into ChatGPT with your notes.'}catch{$('panel').querySelector('details').open=true;let r=document.createRange();r.selectNodeContents(document.querySelector('pre'));getSelection().removeAllRanges();getSelection().addRange(r);$('error').textContent='Press Ctrl+C to copy the selected prompt.'}}
+async function readFile(el,restore=false){try{if(el.files[0])loadQuiz(await el.files[0].text(),restore)}catch(e){$('error').textContent=e.message}el.value=''}
+function loadQuiz(raw,restore=false){
+ try{
+ let d=JSON.parse(raw.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''))
+ if(restore){
+ if(d?.format!=='Quizbook backup 1')throw Error('Choose a Quizbook backup.')
+ let items=normalize(d,0,true),r=d.session
+ if(restore==='merge'){mergeBackup(items);return}
+ if(!Array.isArray(r?.ids)||!r.ids.length||!r.ids.every(i=>Number.isInteger(i)&&items[i])||!Number.isInteger(r.pos)||r.pos<0||r.pos>=r.ids.length||!r.answers||typeof r.answers!=='object')throw Error('Invalid saved round.')
+ if(!confirm('Replace the entire bank and progress with '+items.length+' questions from this backup?'))return
+ bank=items;run=r;save(bank,true);box.close();render();tell('Backup restored');return}
+ if(d?.format)throw Error('Use a quiz JSON file. Restore backups from the ••• menu.')
+ let items=normalize(d,bank.length)
+ bank=bank.concat(items);start(items,false,items.length,items);tell('Added '+items.length+' questions')
+ }catch(e){$('error').textContent=e instanceof SyntaxError?'Invalid JSON. Check the quotation marks and commas, or copy the example format.':e.message}
+}
+function mergeBackup(incoming){
+ const identity=q=>JSON.stringify([q.title,q.topic,q.question,q.choices,q.answer]);
+ const groups=new Map();for(const q of bank){let k=identity(q);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(q)}
+ const preferIncoming=$('mergeLatest')?.checked;
+ const joined='\n\n--- Merged note ---\n\n';
+ if(!confirm('Merge '+incoming.length+' questions into this bank? Your current round stays. Matching questions combine notes and history; important marks are retained.'))return;
+ let added=0,matched=0;
+ for(const src of incoming){
+   let dst=groups.get(identity(src))?.shift();
+   if(!dst){bank.push({...src,id:bank.length});added++;continue}
+   matched++;
+   let a=history(dst),b=history(src),events=[...new Map([...a.events,...b.events].map(e=>[e.id,e])).values()].sort((x,y)=>x.at-y.at||x.id.localeCompare(y.id));
+   // A legacy backup has no timestamps for its prior attempts. Max avoids double-counting shared history.
+   let baseTries=Math.max(a.baseTries,b.baseTries),baseMisses=Math.max(a.baseMisses,b.baseMisses);
+   let useIncoming=!!src.last&&(!dst.last||preferIncoming);
+   let latest=events.at(-1),latestWrong=events.filter(e=>e.answer!==dst.answer).at(-1);
+   // If both branches have known event history, use chronological order. Otherwise respect the chosen legacy preference.
+   if(a.events.length&&b.events.length){dst.last=latest.answer;dst.wrong=latestWrong?.answer||((useIncoming?src.wrong:dst.wrong)||src.wrong||dst.wrong)}
+   else if(useIncoming){dst.last=src.last;dst.wrong=src.wrong||dst.wrong}
+   else if(!dst.wrong)dst.wrong=src.wrong;
+   Object.assign(dst,{baseTries,baseMisses,events,tries:baseTries+events.length,misses:baseMisses+events.filter(e=>e.answer!==dst.answer).length,star:dst.star||src.star});
+   dst.notes=[...new Set([...(dst.notes||'').split(joined),...(src.notes||'').split(joined)].filter(x=>x.trim()))].join(joined);
+ }
+ save(bank,true);box.close();render();tell('Merged: '+added+' added, '+matched+' matched');
+}
+function download(name,data){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='Quizbook-'+name+'-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);box.close()
+}
+function more(){
+ modal('Settings & help',`<p>Quizbook saves on this browser. For an installable offline app, open the hosted HTTPS version (or localhost for testing). Private browsing, changing the address or clearing browser data can make progress unavailable.</p>
+ <p>Back up your quizzes, history, notes, stars and current round before changing devices. Restoring replaces your bank. Merging keeps your current round and combines matching questions; conflicting notes are kept together and stars are retained. Legacy counts use the larger count, since older backups do not contain individual attempt timestamps.</p>
+ <div class="row wrap"><button onclick="download('backup',{format:'Quizbook backup 1',questions:bank,session:run})">Save backup</button><button onclick="$('restore').click()">Restore backup</button><input type="file" id="restore" hidden accept=".json,application/json" onchange="readFile(this,true)"><button onclick="$('merge').click()">Merge backup</button><input type="file" id="merge" hidden accept=".json,application/json" onchange="readFile(this,'merge')"></div>
+ <label><input type="checkbox" id="mergeLatest"> Prefer incoming last answer when older history has no timestamps</label>
+ <p id="installStatus">On iPhone: Safari → Share → Add to Home Screen. On Android: browser menu → Install app / Add to Home screen.</p><button id="installButton" hidden onclick="installApp()" style="display:none">Install Quizbook</button>
+ <p>Use S to star any question, 1–9 to select an answer, and Enter to check or continue. Open Quiz bank to practice a topic. Use Export review to send mistakes and starred items to ChatGPT.</p><button onclick="imports()">Get quiz prompt</button>`);updateInstall()
+}
+let installPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;updateInstall()});
+window.addEventListener('appinstalled',()=>{installPrompt=null;updateInstall()});
+function updateInstall(){const b=$('installButton');if(b){b.hidden=!installPrompt;b.style.display=installPrompt?'flex':'none'}}
+async function installApp(){if(!installPrompt)return;await installPrompt.prompt();installPrompt=null;updateInstall()}
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && window.isSecureContext){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline setup failed',e)));
+}
+function review(){
+ modal('Export review',`<p>Send the downloaded JSON to ChatGPT to review weak topics and generate follow-up questions.</p>
+ <select aria-label="Scope" id="scope" onchange="count()"><option>Entire bank</option><option>Current round</option></select><label><input type="checkbox" id="wrong" checked onchange="count()"> Missed answers</label><label><input type="checkbox" id="important" checked onchange="count()"> Important questions, including unanswered ones</label><label><input type="checkbox" id="past" checked onchange="count()"> Include earlier mistakes even if corrected</label>
+ <label><input type="checkbox" id="shareNotes"> Include my personal notes</label><p id="total"></p><button class="white" id="export" onclick="exportReview()">Download review</button>`);count()
+}
+function selected(){
+ const round=$('scope').selectedIndex===1
+ return (round?session():bank).filter(q=>($('important').checked&&q.star)||($('wrong').checked&&($('past').checked?q.misses:missed(q)&&(!round||run.answers[q.id]))))
+}
+function count(){let n=selected().length;$('total').textContent=n?n+' questions with choices, answers, explanations and lifetime attempt counts.':'No matching questions yet.';$('export').disabled=!n}
+function exportReview(){
+ let list=selected(),topics=new Map()
+ const items=list.map(q=>{
+ let t=topics.get(q.topic)||{topic:q.topic,selected:0,important:0,latestIncorrect:0}
+ t.selected++;t.important+=+q.star;t.latestIncorrect+=+missed(q);topics.set(q.topic,t)
+ return {...($("shareNotes").checked?{notes:q.notes||""}:{}),quiz:q.title,topic:q.topic,important:q.star,question:q.question,choices:q.choices.map((s,i)=>letter(i)+'. '+s),latestAnswer:q.last,latestIncorrect:missed(q),lastWrongAnswer:q.wrong,correctAnswer:q.answer,explanation:q.explanation,attempts:q.tries,incorrectAttempts:q.misses}
+ })
+ download('review',{format:'Quizbook review 1',subject:'General Psychology',request:'Group my mistakes and important questions by topic. Explain misconceptions and give me a short follow-up quiz.',topics:[...topics.values()],items})
+}
+document.addEventListener('keydown',e=>{
+ if(["TEXTAREA","INPUT","SELECT"].includes(e.target.tagName)||box.open||!run||run.done||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return
+ if(e.key==='Enter'&&document.activeElement.tagName==='BUTTON')return
+ if(e.key==='Enter'){e.preventDefault();advance()}
+ if(e.key.toLowerCase()==='s')star()
+ if(/^[1-9]$/.test(e.key)&&+e.key<=cur().choices.length)choose(letter(+e.key-1))
+})
+try{openDB()}catch{initialize()}
+</script></body></html>
+
